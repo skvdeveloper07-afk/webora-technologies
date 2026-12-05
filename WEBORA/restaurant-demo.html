@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ÉLAN | Luxury Dining</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#123D32;--deep:#09251E;--cream:#F4EBDD;--copper:#B8734E;--white:#FFFCF6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:#252B27;font-family:'DM Sans',sans-serif;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+nav{position:sticky;top:0;z-index:5;background:#f4ebdded;backdrop-filter:blur(12px);padding:20px 7%;display:flex;justify-content:space-between;align-items:center}
+.logo{font:32px 'Playfair Display';letter-spacing:5px;color:var(--green)}
+nav a{font-size:11px;font-weight:bold;margin-left:22px}
+.navbtn{background:var(--green);color:white;padding:13px 20px}
+.hero{min-height:650px;display:flex;align-items:center;padding:8%;color:white;background:linear-gradient(90deg,#061d17eF,#061d1760),url('elan-images/interior-two.jpg') center/cover}
+.hero small,.eyebrow{color:#e6b58e;letter-spacing:4px;font-size:11px;font-weight:700}
+.hero h1{font:clamp(55px,8vw,95px)/1.08 'Playfair Display';margin:25px 0}
+.hero h1 span{color:#e6b58e;font-style:italic}
+.hero p{max-width:480px;line-height:1.9;color:#eee;margin-bottom:30px}
+.btn{display:inline-block;background:var(--copper);color:white;padding:16px 25px;letter-spacing:2px;font-size:11px;transition:.3s}
+.btn:hover{transform:translateY(-5px);box-shadow:0 12px 25px #0005}
+.intro{text-align:center;padding:85px 8%}
+h2{font:clamp(35px,5vw,55px) 'Playfair Display';color:var(--green);margin-top:12px}
+.intro p{max-width:650px;margin:20px auto;line-height:1.9;color:#666}
+.menu{padding:45px 8% 100px}
+.heading{margin-bottom:40px}
+.heading small{color:var(--copper);letter-spacing:4px;font-size:11px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;perspective:1200px}
+.dish{background:var(--white);border:1px solid #e8dac7;border-radius:13px;overflow:hidden;box-shadow:0 15px 35px #123d3218;transition:.4s}
+.dish:hover{transform:perspective(1000px) rotateX(3deg) rotateY(-3deg) translateY(-12px);box-shadow:0 25px 50px #123d3230}
+.dish img{width:100%;height:250px;object-fit:cover;display:block;transition:.5s}
+.dish:hover img{transform:scale(1.06)}
+.dish-info{padding:23px}
+.dish h3{font:23px 'Playfair Display';color:var(--green)}
+.dish p{font-size:13px;line-height:1.8;color:#777;margin:12px 0 20px;min-height:45px}
+.bottom{display:flex;justify-content:space-between;align-items:center}
+.price{color:var(--copper);font-weight:bold;font-size:19px}
+.bottom a{font-size:10px;color:var(--green);font-weight:bold;border-bottom:1px solid var(--copper);padding-bottom:5px}
+.story{background:var(--green);color:white;padding:90px 8%;display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.story img{width:100%;height:440px;object-fit:cover;border-radius:5px;box-shadow:18px 18px 0 #b8734e55}
+.story h2{color:var(--cream)}
+.story p{line-height:2;color:#d9e2dc;margin:22px 0 30px;font-size:14px}
+.gallery{padding:90px 8%}
+.gallery-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:220px 220px;gap:15px;margin-top:35px}
+.gallery-grid img{width:100%;height:100%;object-fit:cover;border-radius:5px;transition:.4s}
+.gallery-grid img:hover{transform:scale(1.025)}
+.gallery-grid img:first-child{grid-row:span 2}
+.gallery-grid img:last-child{grid-column:span 2}
+.reserve{background:var(--deep);text-align:center;color:white;padding:90px 8%}
+.reserve h2{color:var(--cream)}
+.reserve p{max-width:550px;margin:20px auto 30px;line-height:1.9;color:#ddd}
+footer{background:#061b15;color:white;text-align:center;padding:45px}
+footer strong{font:34px 'Playfair Display';letter-spacing:5px;color:var(--cream)}
+footer p{font-size:12px;color:#b6c6bd;margin-top:12px}
+.demo{position:fixed;right:15px;bottom:15px;background:var(--copper);color:white;padding:12px 16px;font-size:10px;letter-spacing:2px;z-index:8}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){
+ nav{padding:15px 5%;flex-wrap:wrap}.logo{font-size:25px}
+ nav div:last-child{margin-top:12px}nav a{margin-left:9px;font-size:9px}
+ .hero{min-height:550px;padding:8% 6%}
+ .menu,.gallery{padding:60px 6%}
+ .grid,.story{grid-template-columns:1fr}
+ .story{padding:65px 7%}.story img{height:300px}
+ .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:160px 160px 160px}
+ .gallery-grid img:first-child{grid-row:auto}
+ .gallery-grid img:last-child{grid-column:span 2}
+}
+</style>
+</head>
+<body>
+<nav>
+<a class="logo" href="#home">ÉLAN.</a>
+<div><a href="#home">HOME</a><a href="#menu">MENU</a><a href="#story">STORY</a><a href="#gallery">GALLERY</a><a class="navbtn" href="#reserve">RESERVE</a></div>
+</nav>
+<section class="hero" id="home"><div>
+<small>THE ART OF FINE DINING</small>
+<h1>Flavours That<br><span>Tell a Story.</span></h1>
+<p>Discover beautiful ingredients, inspired cooking and unforgettable moments in an elegant dining atmosphere.</p>
+<a class="btn" href="#menu">DISCOVER OUR MENU ↗</a>
+</div></section>
+<section class="intro"><div class="eyebrow">WELCOME TO ÉLAN</div><h2>More Than Just a Meal</h2><p>Every plate is a celebration of flavour, creativity and craftsmanship. Enjoy beautiful food and memorable moments.</p></section>
+<section class="menu" id="menu">
+<div class="heading"><small>OUR CHEF'S SELECTION</small><h2>Signature Dishes</h2></div>
+<div class="grid">
+<article class="dish"><img src="elan-images/dish-garden.jpg" alt="Roasted garden vegetables"><div class="dish-info"><h3>Garden Harvest Plate</h3><p>Roasted seasonal vegetables, herbs and a balanced house dressing.</p><div class="bottom"><span class="price">₹349</span><a href="#reserve">ENQUIRE ↗</a></div></div></article>
+<article class="dish"><img src="elan-images/dish-pasta.jpg" alt="Creamy ribbon pasta"><div class="dish-info"><h3>Truffle Cream Pasta</h3><p>Silky ribbon pasta finished with herbs and rich creamy flavours.</p><div class="bottom"><span class="price">₹429</span><a href="#reserve">ENQUIRE ↗</a></div></div></article>
+<article class="dish"><img src="elan-images/dish-salad.jpg" alt="Fresh colourful salad"><div class="dish-info"><h3>Harvest Garden Salad</h3><p>A colourful mix of crisp greens, tomatoes and fresh vegetables.</p><div class="bottom"><span class="price">₹299</span><a href="#reserve">ENQUIRE ↗</a></div></div></article>
+<article class="dish"><img src="elan-images/dish-steak.jpg" alt="Grilled steak with vegetables"><div class="dish-info"><h3>Herb Grilled Special</h3><p>A beautifully grilled main course with aromatic herbs and vegetables.</p><div class="bottom"><span class="price">₹549</span><a href="#reserve">ENQUIRE ↗</a></div></div></article>
+<article class="dish"><img src="elan-images/dish-pizza.jpg" alt="Freshly baked pizza"><div class="dish-info"><h3>Artisan Garden Pizza</h3><p>Golden baked crust, fresh toppings and melted cheese.</p><div class="bottom"><span class="price">₹399</span><a href="#reserve">ENQUIRE ↗</a></div></div></article>
+<article class="dish"><img src="elan-images/dish-chocolate.jpg" alt="Chocolate layer cake"><div class="dish-info"><h3>Velvet Chocolate Cake</h3><p>Rich chocolate layers with a smooth, indulgent finish.</p><div class="bottom"><span class="price">₹249</span><a href="#reserve">ENQUIRE ↗</a></div></div></article>
+</div></section>
+<section class="story" id="story">
+<img src="elan-images/interior-one.jpg" alt="Warm luxury restaurant interior">
+<div><div class="eyebrow">OUR PHILOSOPHY</div><h2>A Beautiful Place to Gather</h2><p>At ÉLAN, dining is an experience to remember. From carefully selected ingredients to the atmosphere around you, every detail is designed to make your time special.</p><a href="#reserve" class="btn">PLAN YOUR VISIT ↗</a></div>
+</section>
+<section class="gallery" id="gallery">
+<div class="eyebrow">A FEAST FOR THE EYES</div><h2>Inside Our World</h2>
+<div class="gallery-grid">
+<img src="elan-images/interior-one.jpg" alt="Luxury restaurant interior view one">
+<img src="elan-images/interior-two.jpg" alt="Luxury restaurant interior view two">
+<img src="elan-images/interior-one.jpg" alt="Elegant dining room">
+<img src="elan-images/interior-two.jpg" alt="Restaurant ambience">
+</div></section>
+<section class="reserve" id="reserve"><div class="eyebrow">YOUR TABLE AWAITS</div><h2>Make Every Evening Special</h2><p>Celebrate a special occasion or enjoy a wonderful dinner. Contact our team to enquire about a reservation.</p><a class="btn" href="https://wa.me/917093030243" target="_blank">ENQUIRE ON WHATSAPP ↗</a></section>
+<footer><strong>ÉLAN.</strong><p>THE ART OF FINE DINING</p><p>Fictional restaurant sample designed by Webora Technologies.</p><p>© 2026 ÉLAN DEMO</p></footer>
+<div class="demo">WEBORA SAMPLE DEMO</div>
+</body></html>

@@ -1,0 +1,644 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Webora Technologies | Build • Innovate • Grow</title>
+<style>
+:root {
+  --black: #08090b;
+  --gold: #d6ad67;
+  --lightgold: #f4d69a;
+  --white: #f5f3ef;
+  --grey: #a5a5a5;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+header {
+  min-height: 85px;
+  padding: 20px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ffffff15;
+}
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+.logo span { color: var(--gold); }
+nav { display: flex; gap: 30px; }
+nav a {
+  color: var(--white);
+  text-decoration: none;
+  font-size: 14px;
+  transition: .3s;
+}
+nav a:hover { color: var(--gold); }
+.hero {
+  min-height: 690px;
+  padding: 90px 8%;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 40px;
+  background:
+    radial-gradient(ellipse at 75% 50%, #8b64251c, transparent 45%),
+    var(--black);
+}
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 5px;
+  font-size: 12px;
+  margin-bottom: 25px;
+}
+.hero h1 {
+  font-size: clamp(42px, 6vw, 76px);
+  line-height: 1.08;
+  letter-spacing: -2px;
+  margin-bottom: 25px;
+}
+.hero h1 span {
+  color: var(--gold);
+  text-shadow: 0 0 35px #d6ad6740;
+}
+.hero p {
+  color: var(--grey);
+  line-height: 1.9;
+  max-width: 520px;
+  font-size: 16px;
+}
+.actions { display: flex; gap: 15px; margin-top: 35px; flex-wrap: wrap; }
+.btn {
+  display: inline-block;
+  padding: 16px 25px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  border-radius: 3px;
+  transition: .3s;
+}
+.primary {
+  color: #15110a;
+  background: linear-gradient(120deg, var(--gold), var(--lightgold));
+  box-shadow: 0 8px 30px #d6ad6730;
+}
+.primary:hover { transform: translateY(-4px); box-shadow: 0 12px 35px #d6ad6750; }
+.secondary { border: 1px solid #d6ad6780; color: var(--gold); }
+.secondary:hover { background: #d6ad6715; }
+.visual {
+  min-height: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 900px;
+  position: relative;
+}
+.glow {
+  position: absolute;
+  width: 330px;
+  height: 330px;
+  border-radius: 50%;
+  background: #c58a3020;
+  filter: blur(65px);
+}
+.planet {
+  width: 270px;
+  height: 270px;
+  border-radius: 50%;
+  position: relative;
+  background:
+    radial-gradient(circle at 32% 25%, #fff0c4 0%, #d6ad67 5%, #80551e 23%, #24190e 52%, #08090b 75%);
+  box-shadow:
+    inset -28px -25px 50px #000,
+    inset 12px 8px 30px #ffe0a050,
+    0 0 50px #d6ad6740,
+    0 0 100px #d6ad6720;
+  animation: float 6s ease-in-out infinite;
+}
+.planet::before {
+  content: "W";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 115px;
+  font-weight: 900;
+  color: #f5d99b;
+  text-shadow: 0 4px 25px #000, 0 0 25px #f4d69a80;
+}
+.orbit {
+  position: absolute;
+  width: 390px;
+  height: 125px;
+  border: 2px solid #d6ad67a0;
+  border-radius: 50%;
+  transform: rotate(-25deg);
+  box-shadow: 0 0 20px #d6ad6730;
+}
+.orbit.two {
+  width: 390px;
+  height: 125px;
+  transform: rotate(55deg);
+  border-color: #f4d69a50;
+}
+.spark {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--lightgold);
+  box-shadow: 0 0 20px var(--gold);
+}
+.spark.one { top: 85px; right: 65px; }
+.spark.two { bottom: 85px; left: 65px; }
+@keyframes float {
+  0%,100% { transform: translateY(0) rotateY(-8deg); }
+  50% { transform: translateY(-18px) rotateY(8deg); }
+}
+section { padding: 100px 8%; }
+.section-heading { text-align: center; margin-bottom: 55px; }
+.section-heading small { color: var(--gold); letter-spacing: 4px; }
+.section-heading h2 { font-size: 38px; margin-top: 15px; }
+.section-heading p { color: var(--grey); margin-top: 15px; line-height: 1.7; }
+.services { background: #0d0e10; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.card {
+  padding: 35px 28px;
+  border: 1px solid #d6ad6730;
+  background: linear-gradient(145deg, #171512, #0b0c0e);
+  min-height: 220px;
+  transition: .35s;
+}
+.card:hover {
+  transform: translateY(-9px);
+  border-color: var(--gold);
+  box-shadow: 0 15px 40px #0008;
+}
+.card .symbol { font-size: 30px; color: var(--gold); margin-bottom: 22px; }
+.card h3 { font-size: 19px; margin-bottom: 14px; }
+.card p { color: var(--grey); font-size: 14px; line-height: 1.8; }
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+}
+.about-art {
+  min-height: 330px;
+  border: 1px solid #d6ad6740;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, #d6ad6725, #101010 65%);
+}
+.about-art span {
+  font-size: 110px;
+  color: var(--gold);
+  text-shadow: 0 0 45px #d6ad6760;
+}
+.about h2 { font-size: 40px; margin: 18px 0; }
+.about p { color: var(--grey); line-height: 1.9; margin-bottom: 18px; }
+.projects { background: #0d0e10; }
+.project-card {
+  padding: 35px;
+  border: 1px solid #d6ad6730;
+  background: #111214;
+}
+.project-card h3 { color: var(--gold); margin-bottom: 12px; }
+.project-card p { color: var(--grey); line-height: 1.7; }
+.project-card small { display: block; color: #777; margin-top: 18px; }
+.contact { text-align: center; }
+.contact h2 { font-size: 42px; margin: 18px 0; }
+.contact p { color: var(--grey); line-height: 1.8; }
+.contact-details { margin: 30px 0; line-height: 2.2; color: var(--gold); }
+footer {
+  padding: 28px 8%;
+  border-top: 1px solid #ffffff18;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  color: #858585;
+  font-size: 13px;
+}
+footer span { color: var(--gold); }
+@media(max-width: 800px) {
+  header { flex-direction: column; gap: 20px; }
+  nav { gap: 15px; flex-wrap: wrap; justify-content: center; }
+  .hero { grid-template-columns: 1fr; text-align: center; padding-top: 65px; }
+  .hero p { margin: auto; }
+  .actions { justify-content: center; }
+  .visual { min-height: 360px; transform: scale(.85); }
+  .cards { grid-template-columns: 1fr; }
+  .about { grid-template-columns: 1fr; }
+  section { padding: 75px 7%; }
+} 
+
+
+/* WEBORA 3D DEMO SHOWCASE */
+
+.projects {
+  perspective: 1200px;
+  overflow: hidden;
+}
+
+.demo-card {
+  position: relative;
+  background: linear-gradient(145deg, #191713, #090a0c);
+  border: 1px solid #d6ad6750;
+  border-radius: 15px;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  box-shadow: 0 20px 45px #0009, 0 0 25px #d6ad6710;
+  transition: transform .5s ease, box-shadow .5s ease;
+}
+
+.demo-card:hover {
+  transform: translateY(-15px) rotateX(4deg) rotateY(-3deg);
+  box-shadow: 0 35px 65px #000, 0 0 35px #d6ad6740;
+  border-color: #f4d69a;
+}
+
+.demo-screen {
+  min-height: 260px;
+  margin: 15px;
+  padding: 20px;
+  border-radius: 9px;
+  border: 1px solid #d6ad6780;
+  overflow: hidden;
+  transform: translateZ(25px);
+  box-shadow: inset 0 0 35px #ffffff12, 0 15px 30px #0008;
+  position: relative;
+}
+
+.demo-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #f4d69a;
+  border-bottom: 1px solid #ffffff30;
+  padding-bottom: 13px;
+}
+
+.demo-nav span {
+  font-size: 8px;
+  color: #ddd;
+}
+
+.business-demo {
+  background: radial-gradient(circle at 80% 75%, #a979302c, transparent 45%), linear-gradient(135deg, #242018, #090a0c);
+}
+
+.demo-content {
+  padding-top: 32px;
+}
+
+.demo-content small,
+.store-content > small,
+.portfolio-content > small {
+  color: #e7bd75;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.demo-content h2,
+.store-content h2,
+.portfolio-content h2 {
+  font-size: 28px;
+  line-height: 1.1;
+  margin: 10px 0;
+  color: #fff4dc;
+}
+
+.demo-content p,
+.portfolio-content p {
+  font-size: 10px;
+  color: #c2b9aa;
+  margin-bottom: 15px;
+}
+
+.demo-button {
+  display: inline-block;
+  padding: 9px 13px;
+  background: linear-gradient(120deg, #d6ad67, #f4d69a);
+  color: #17110a;
+  font-size: 8px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  border-radius: 3px;
+  box-shadow: 0 5px 15px #d6ad6740;
+}
+
+.store-demo {
+  background: radial-gradient(circle at 75% 65%, #9d713b50, transparent 40%), linear-gradient(140deg, #352316, #100d0b);
+}
+
+.store-content {
+  padding-top: 25px;
+}
+
+.store-products {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.store-products div {
+  flex: 1;
+  height: 65px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font-size: 22px;
+  color: #f4d69a;
+  background: linear-gradient(145deg, #66502e, #19130d);
+  border: 1px solid #d6ad6760;
+  border-radius: 6px;
+  box-shadow: 0 8px 15px #0008;
+}
+
+.store-products small {
+  font-size: 7px;
+  color: #fff;
+}
+
+.portfolio-demo {
+  background: radial-gradient(circle at 50% 60%, #59401e, #100f0d 65%);
+  text-align: center;
+}
+
+.portfolio-content {
+  padding-top: 14px;
+}
+
+.profile-circle {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 12px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #17110a;
+  background: linear-gradient(135deg, #d6ad67, #fff0c4);
+  box-shadow: 0 0 25px #d6ad6760;
+  font-weight: bold;
+}
+
+.demo-info {
+  padding: 12px 25px 28px;
+  transform: translateZ(15px);
+}
+
+.demo-info h3 {
+  color: #f4d69a;
+  margin-bottom: 12px;
+  font-size: 19px;
+}
+
+.demo-info p {
+  color: #aaa;
+  line-height: 1.7;
+  font-size: 13px;
+  min-height: 45px;
+}
+
+.demo-info a {
+  display: inline-block;
+  color: #d6ad67;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-top: 18px;
+}
+
+.demo-info a:hover {
+  color: #fff0c4;
+  text-shadow: 0 0 12px #d6ad67;
+}
+
+@media(max-width: 800px) {
+  .demo-card:hover {
+    transform: translateY(-5px);
+  }
+}
+
+/* Demo showcase layout refinements */
+.projects .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.demo-info a {
+  display: inline-block;
+  padding: 11px 16px;
+  border: 1px solid #d6ad6790;
+  border-radius: 3px;
+  background: linear-gradient(120deg, #d6ad67, #f4d69a);
+  color: #17110a;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-top: 18px;
+  transition: .3s;
+}
+.demo-info a:hover { transform: translateY(-3px); box-shadow: 0 8px 22px #d6ad6740; }
+@media(max-width: 800px) {
+  .projects .cards { grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">WEBORA<span>.</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div>
+    <div class="eyebrow">BUILD • INNOVATE • GROW</div>
+    <h1>Turning Ideas Into <span>Digital Reality.</span></h1>
+    <p>We create modern digital experiences through website design, app development and creative technology solutions.</p>
+    <div class="actions">
+      <a class="btn primary" href="#contact">LET'S TALK</a>
+      <a class="btn secondary" href="#services">EXPLORE SERVICES</a>
+    </div>
+  </div>
+  <div class="visual">
+    <div class="glow"></div>
+    <div class="orbit"></div>
+    <div class="orbit two"></div>
+    <div class="planet"></div>
+    <div class="spark one"></div>
+    <div class="spark two"></div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="section-heading">
+    <small>WHAT WE DO</small>
+    <h2>Digital Solutions</h2>
+    <p>Creative services designed to help businesses move forward.</p>
+  </div>
+  <div class="cards">
+    <div class="card"><div class="symbol">✦</div><h3>Website Design</h3><p>Modern, responsive websites designed to present your business professionally.</p></div>
+    <div class="card"><div class="symbol">◈</div><h3>Android App Development</h3><p>Mobile app experiences designed around your business and customer needs.</p></div>
+    <div class="card"><div class="symbol">◇</div><h3>E-commerce Solutions</h3><p>Online shopping experiences to help businesses showcase and sell products.</p></div>
+    <div class="card"><div class="symbol">◎</div><h3>UI/UX Design</h3><p>Clean, thoughtful interfaces that make digital products easier to use.</p></div>
+    <div class="card"><div class="symbol">⌘</div><h3>Digital Marketing</h3><p>Digital presence and marketing support to help your brand reach people.</p></div>
+    <div class="card"><div class="symbol">⚙</div><h3>Website Maintenance</h3><p>Website updates and ongoing improvements to keep your site useful.</p></div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-art"><span>W.</span></div>
+  <div>
+    <small style="color:#d6ad67;letter-spacing:4px">ABOUT WEBORA</small>
+    <h2>Technology With A Creative Vision.</h2>
+    <p>Webora Technologies is a digital solutions brand focused on helping businesses build a stronger online presence.</p>
+    <p>Our approach combines thoughtful design, practical technology and a focus on real business needs.</p>
+    <a class="btn secondary" href="#contact">CONNECT WITH US</a>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="section-heading">
+    <small>EXPLORE OUR DESIGNS</small>
+    <h2>Website Demo Showcase</h2>
+    <p>Explore our sample websites. Click any demo to experience the design.</p>
+  </div>
+
+  <div class="cards">
+    <div class="demo-card">
+      <div class="demo-screen store-demo">
+        <div class="demo-nav">LUXE STORE <span>SHOP • COLLECTION</span></div>
+        <div class="store-content">
+          <small>ONLINE SHOPPING EXPERIENCE</small>
+          <h2>Discover<br>Your Style.</h2>
+          <div class="store-products">
+            <div>✦<br><small>FASHION</small></div>
+            <div>◇<br><small>ACCESSORIES</small></div>
+            <div>✧<br><small>COLLECTION</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="demo-info">
+        <h3>Online Shopping Website</h3>
+        <p>A modern online store concept with product categories and a polished shopping layout.</p>
+        <a href="shopping-demo.html.html" target="_blank" rel="noopener">VIEW DEMO ↗</a>
+      </div>
+    </div>
+
+    <div class="demo-card">
+      <div class="demo-screen business-demo">
+        <div class="demo-nav">ELAN <span>MENU • ABOUT • CONTACT</span></div>
+        <div class="demo-content">
+          <small>DINING, BEAUTIFULLY PRESENTED</small>
+          <h2>A Taste<br>To Remember.</h2>
+          <p>A restaurant website concept with an inviting food-focused experience.</p>
+          <span class="demo-button">RESTAURANT</span>
+        </div>
+      </div>
+      <div class="demo-info">
+        <h3>Restaurant Website</h3>
+        <p>An elegant restaurant sample to showcase dishes, atmosphere and dining details.</p>
+        <a href="restaurant-demo.html" target="_blank" rel="noopener">VIEW DEMO ↗</a>
+      </div>
+    </div>
+
+    <div class="demo-card">
+      <div class="demo-screen portfolio-demo">
+        <div class="demo-nav">VELORA <span>PROPERTIES • ABOUT</span></div>
+        <div class="portfolio-content">
+          <div class="profile-circle">V</div>
+          <small>EXCLUSIVE REAL ESTATE</small>
+          <h2>Find Your<br>Place.</h2>
+          <p>Spaces • Lifestyle • Possibility</p>
+          <span class="demo-button">EXPLORE</span>
+        </div>
+      </div>
+      <div class="demo-info">
+        <h3>Real Estate Website</h3>
+        <p>A premium property website concept for presenting homes and real estate services.</p>
+        <a href="realestate-demo-replaced.html" target="_blank" rel="noopener">VIEW DEMO ↗</a>
+      </div>
+    </div>
+
+    <div class="demo-card">
+      <div class="demo-screen business-demo">
+        <div class="demo-nav">MEDORA <span>HEALTH • CARE</span></div>
+        <div class="demo-content">
+          <small>YOUR HEALTH, OUR PRIORITY</small>
+          <h2>Care Made<br>Simple.</h2>
+          <p>A pharmacy website concept with a clean healthcare-focused design.</p>
+          <span class="demo-button">PHARMACY</span>
+        </div>
+      </div>
+      <div class="demo-info">
+        <h3>Medical Store Website</h3>
+        <p>A pharmacy sample designed to present healthcare products and store information.</p>
+        <a href="preview.html" target="_blank" rel="noopener">VIEW DEMO ↗</a>
+      </div>
+    </div>
+
+    <div class="demo-card">
+      <div class="demo-screen business-demo">
+        <div class="demo-nav">AURORA <span>STAYS • EXPERIENCES</span></div>
+        <div class="demo-content">
+          <small>LUXURY HOTELS & RESORTS</small>
+          <h2>Escape Into<br>Luxury.</h2>
+          <p>A refined hotel website concept showcasing rooms, experiences and hospitality.</p>
+          <span class="demo-button">HOTEL & RESORT</span>
+        </div>
+      </div>
+      <div class="demo-info">
+        <h3>Hotel & Resort Website</h3>
+        <p>A luxury hotel sample featuring rooms, resort experiences and a visual gallery.</p>
+        <a href="hotel-demo-filled%20(1).html" target="_blank" rel="noopener">VIEW DEMO ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <small style="color:#d6ad67;letter-spacing:4px">LET'S CREATE SOMETHING</small>
+  <h2>Your Next Idea Starts Here.</h2>
+  <p>Have a project or business idea? Let's discuss how we can bring it online.</p>
+  <div class="contact-details">
+    Chilakaluripet, Palnadu District, Andhra Pradesh<br>
+    Email: skvdeveloper07@gmail.com<br>
+    WhatsApp: +91 70930 30243
+  </div>
+  <a class="btn primary" href="https://wa.me/917093030243" target="_blank">CHAT ON WHATSAPP</a>
+  <a class="btn secondary" href="mailto:skvdeveloper07@gmail.com">SEND EMAIL</a>
+</section>
+</main>
+
+<footer>
+  <div>© 2026 Webora Technologies</div>
+  <div><span>BUILD • INNOVATE • GROW</span></div>
+</footer>
+</body>
+</html>

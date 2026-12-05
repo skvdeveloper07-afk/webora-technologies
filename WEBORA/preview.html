@@ -1,0 +1,464 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEDORA | Premium Pharmacy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --green:#123f32;
+  --green2:#1d604a;
+  --gold:#c6a66b;
+  --cream:#f8f6ef;
+  --white:#fff;
+  --ink:#20362d;
+  --muted:#77857c;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink)}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+.topline{
+  background:var(--green);color:#eee6d5;text-align:center;
+  padding:10px;font-size:10px;letter-spacing:2px
+}
+nav{
+  height:82px;padding:0 7%;display:flex;align-items:center;
+  justify-content:space-between;background:#fffdf8;
+  position:sticky;top:0;z-index:50;
+  box-shadow:0 5px 25px #163d2c0b
+}
+.logo{font-size:25px;font-weight:800;letter-spacing:3px;color:var(--green)}
+.logo span{color:var(--gold)}
+.logo small{display:block;font-size:8px;letter-spacing:4px;font-weight:600;margin-top:2px}
+.navlinks{display:flex;gap:30px;align-items:center;font-size:11px;font-weight:700;letter-spacing:1px}
+.navlinks a{transition:.3s}
+.navlinks a:hover{color:var(--gold)}
+.navbutton,.btn{
+  background:var(--green);color:white;border:1px solid var(--green);
+  padding:14px 22px;font-size:10px;letter-spacing:1.4px;font-weight:800;
+  display:inline-block;transition:.3s
+}
+.navbutton:hover,.btn:hover{background:var(--gold);border-color:var(--gold);transform:translateY(-3px)}
+.menu{display:none;background:none;border:0;font-size:25px;color:var(--green)}
+.hero{
+  min-height:650px;padding:75px 7%;display:grid;
+  grid-template-columns:1fr 1fr;align-items:center;gap:55px;
+  background:linear-gradient(115deg,#f8f6ef 50%,#e9eee5 50%)
+}
+.kicker{color:var(--gold);font-size:10px;letter-spacing:3px;font-weight:800}
+.hero h1{
+  font:600 clamp(45px,6vw,76px)/1.12 'Playfair Display',serif;
+  color:var(--green);margin:25px 0
+}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero p{font-size:14px;line-height:2;color:#718078;max-width:470px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.btn.light{background:transparent;color:var(--green)}
+.btn.light:hover{background:var(--green);color:white}
+.hero-note{margin-top:35px;font-size:10px;letter-spacing:1px;color:#77857c}
+.hero-image{height:490px;position:relative}
+.hero-image img{width:100%;height:100%;object-fit:cover;display:block}
+.image-caption{
+  position:absolute;bottom:22px;left:-25px;background:var(--green);
+  color:white;padding:19px 24px;box-shadow:0 12px 30px #123f3240
+}
+.image-caption strong{font:600 19px 'Playfair Display',serif;display:block}
+.image-caption small{font-size:9px;letter-spacing:1px;color:#e3d6bd}
+section{padding:90px 7%}
+.heading{text-align:center;margin-bottom:45px}
+.heading small{font-size:10px;letter-spacing:3px;color:var(--gold);font-weight:800}
+.heading h2{font:600 clamp(32px,4vw,46px) 'Playfair Display',serif;color:var(--green);margin:12px 0}
+.heading p{font-size:12px;color:var(--muted);line-height:1.8;max-width:550px;margin:auto}
+.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.category{
+  background:#fffdf8;padding:30px 15px;text-align:center;
+  border:1px solid #eae6db;transition:.35s;cursor:pointer
+}
+.category:hover,.category.active{background:var(--green);color:white;transform:translateY(-7px)}
+.category-icon{font-size:30px;margin-bottom:16px}
+.category h3{font:600 17px 'Playfair Display',serif}
+.category p{font-size:10px;margin-top:8px;color:var(--muted)}
+.category:hover p,.category.active p{color:#e5ddcc}
+.products{background:#eeeee6}
+.product-tools{display:flex;justify-content:center;gap:12px;margin-bottom:30px;flex-wrap:wrap}
+.search{
+  width:min(400px,100%);padding:14px 17px;border:1px solid #deded3;
+  outline:none;background:white;font:12px 'DM Sans'
+}
+.filter{
+  padding:12px 17px;border:1px solid #d8d8ca;background:transparent;
+  color:var(--green);font-size:10px;font-weight:800;letter-spacing:1px
+}
+.filter.active,.filter:hover{background:var(--green);color:white}
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:23px}
+.product{
+  background:#fffdf8;border:1px solid #e9e5d9;
+  transition:.35s;overflow:hidden
+}
+.product:hover{transform:translateY(-8px);box-shadow:0 20px 40px #173d2b17}
+.product-image{height:245px;overflow:hidden;background:#e8e9df}
+.product-image img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.product:hover img{transform:scale(1.06)}
+.product-info{padding:23px}
+.product-tag{font-size:9px;letter-spacing:2px;color:var(--gold);font-weight:800}
+.product-info h3{font:600 22px 'Playfair Display',serif;color:var(--green);margin:10px 0}
+.product-info p{font-size:11px;line-height:1.8;color:var(--muted);min-height:40px}
+.product-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:20px}
+.enquire{
+  border:1px solid var(--green);background:transparent;color:var(--green);
+  padding:11px 15px;font-size:9px;font-weight:800;letter-spacing:1px;
+  transition:.3s
+}
+.enquire:hover{background:var(--green);color:white}
+.product-mark{font-size:19px;color:var(--gold)}
+.no-results{text-align:center;color:var(--muted);padding:30px;display:none}
+.story{
+  display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:60px
+}
+.story-image{height:430px}
+.story-image img{width:100%;height:100%;object-fit:cover}
+.story h2{font:600 43px/1.2 'Playfair Display',serif;color:var(--green);margin:18px 0}
+.story p{font-size:13px;line-height:2;color:var(--muted);margin-bottom:25px}
+.story-points{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+.story-points div{border-left:2px solid var(--gold);padding-left:13px}
+.story-points strong{display:block;color:var(--green);font:600 17px 'Playfair Display'}
+.story-points small{font-size:10px;color:var(--muted)}
+.banner{
+  background:var(--green);color:white;padding:65px 8%;
+  display:flex;justify-content:space-between;align-items:center;gap:30px
+}
+.banner h2{font:600 clamp(30px,4vw,43px) 'Playfair Display',serif}
+.banner p{font-size:12px;color:#d4dfd6;margin-top:12px;line-height:1.8}
+.banner .btn{background:var(--gold);border-color:var(--gold);white-space:nowrap}
+.prescription{background:#e9eee5}
+.prescription-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.prescription h2{font:600 42px 'Playfair Display',serif;color:var(--green);margin:15px 0}
+.prescription p{font-size:12px;line-height:2;color:var(--muted)}
+.upload{
+  background:#fffdf8;padding:38px;text-align:center;
+  border:1px dashed var(--gold)
+}
+.upload-icon{font-size:36px;color:var(--gold)}
+.upload h3{font:600 22px 'Playfair Display',serif;color:var(--green);margin:15px}
+.upload p{font-size:10px;margin-bottom:20px}
+.upload input{display:none}
+.upload label{display:inline-block;background:var(--green);color:white;padding:13px 20px;font-size:10px;letter-spacing:1px;cursor:pointer}
+#fileName{display:block;font-size:10px;color:var(--green);margin-top:14px}
+.contact{text-align:center;background:#fffdf8}
+.contact-box{max-width:700px;margin:auto}
+.contact h2{font:600 46px 'Playfair Display',serif;color:var(--green);margin:15px 0}
+.contact p{font-size:12px;color:var(--muted);line-height:2;margin-bottom:25px}
+footer{background:#0c2c23;color:#e7e4d9;padding:55px 7% 25px}
+.footer-top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;padding-bottom:35px;border-bottom:1px solid #ffffff25}
+footer .logo{color:white}
+footer .logo span{color:var(--gold)}
+footer p{max-width:350px;font-size:11px;color:#b6c4b9;line-height:1.9;margin-top:15px}
+.footer-links{display:flex;gap:22px;flex-wrap:wrap;font-size:10px}
+.footer-links a:hover{color:var(--gold)}
+.copyright{text-align:center;font-size:9px;color:#9eafa4;padding-top:22px;line-height:1.8}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s,transform .7s}
+.reveal.show{opacity:1;transform:translateY(0)}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr}.hero-image{height:420px}
+ .category-grid{grid-template-columns:repeat(2,1fr)}
+ .product-grid{grid-template-columns:repeat(2,1fr)}
+ .story{gap:30px}
+}
+@media(max-width:620px){
+ nav{height:70px;padding:0 5%}
+ .menu{display:block}
+ .navlinks{
+  display:none;position:absolute;top:70px;left:0;right:0;
+  background:#fffdf8;padding:25px;flex-direction:column;align-items:flex-start
+ }
+ .navlinks.open{display:flex}
+ .navbutton{display:none}
+ .hero{padding:55px 6%;gap:35px}
+ .hero-image{height:330px}
+ .image-caption{left:-8px}
+ section{padding:65px 6%}
+ .category-grid,.product-grid{grid-template-columns:1fr 1fr;gap:12px}
+ .category{padding:23px 8px}
+ .product-image{height:155px}
+ .product-info{padding:14px}
+ .product-info h3{font-size:18px}
+ .product-info p{font-size:10px}
+ .product-bottom{align-items:flex-start;gap:8px;flex-direction:column}
+ .story,.prescription-grid{grid-template-columns:1fr}
+ .story-image{height:300px}
+ .story h2,.prescription h2{font-size:34px}
+ .banner{display:block;padding:50px 7%}
+ .banner .btn{margin-top:22px}
+ .upload{padding:25px 15px}
+ .footer-top{display:block}
+ .footer-links{margin-top:25px}
+ .contact h2{font-size:36px}
+}
+</style>
+</head>
+
+<body>
+<div class="topline">A THOUGHTFUL APPROACH TO EVERYDAY WELLNESS</div>
+
+<nav>
+  <a href="#home" class="logo">MEDORA<span>.</span><small>PHARMACY & WELLNESS</small></a>
+  <button class="menu" onclick="document.querySelector('.navlinks').classList.toggle('open')">☰</button>
+  <div class="navlinks">
+    <a href="#home">HOME</a>
+    <a href="#categories">CATEGORIES</a>
+    <a href="#products">COLLECTION</a>
+    <a href="#about">ABOUT</a>
+    <a href="#contact">CONTACT</a>
+  </div>
+  <a href="#products" class="navbutton">EXPLORE COLLECTION ↗</a>
+</nav>
+
+<header class="hero" id="home">
+  <div class="reveal">
+    <div class="kicker">✦ THE ART OF BETTER CARE</div>
+    <h1>Wellness begins<br>with <em>everyday care.</em></h1>
+    <p>Discover a thoughtfully presented collection of healthcare essentials, personal care and wellness products — designed around a simpler pharmacy experience.</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn">DISCOVER OUR COLLECTION ↗</a>
+      <a href="#about" class="btn light">OUR STORY</a>
+    </div>
+    <div class="hero-note">QUALITY • CARE • EVERYDAY WELLNESS</div>
+  </div>
+  <div class="hero-image reveal">
+    <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1200&q=85" alt="Modern healthcare professional">
+    <div class="image-caption"><strong>Care, thoughtfully.</strong><small>A MODERN PHARMACY CONCEPT</small></div>
+  </div>
+</header>
+
+<section id="categories">
+  <div class="heading reveal">
+    <small>EXPLORE THE COLLECTION</small>
+    <h2>Care for every day</h2>
+    <p>Explore a selection of healthcare and wellness essentials, organised to make browsing simple.</p>
+  </div>
+  <div class="category-grid reveal">
+    <div class="category active" data-filter="all">
+      <div class="category-icon">✚</div><h3>All Essentials</h3><p>Explore everything</p>
+    </div>
+    <div class="category" data-filter="medicine">
+      <div class="category-icon">✧</div><h3>Daily Care</h3><p>Everyday essentials</p>
+    </div>
+    <div class="category" data-filter="device">
+      <div class="category-icon">⌁</div><h3>Health Devices</h3><p>Personal monitoring</p>
+    </div>
+    <div class="category" data-filter="wellness">
+      <div class="category-icon">❋</div><h3>Wellness</h3><p>Personal wellbeing</p>
+    </div>
+  </div>
+</section>
+
+<section class="products" id="products">
+  <div class="heading reveal">
+    <small>THE MEDORA SELECTION</small>
+    <h2>Featured essentials</h2>
+    <p>A sample product catalogue showcasing a premium and easy-to-browse pharmacy layout.</p>
+  </div>
+
+  <div class="product-tools reveal">
+    <input class="search" id="searchInput" placeholder="Search for an item..." type="search">
+    <button class="filter active" data-filter="all">ALL</button>
+    <button class="filter" data-filter="medicine">DAILY CARE</button>
+    <button class="filter" data-filter="device">DEVICES</button>
+    <button class="filter" data-filter="wellness">WELLNESS</button>
+  </div>
+
+  <div class="product-grid" id="productGrid">
+    <article class="product reveal" data-category="device" data-name="digital thermometer">
+      <div class="product-image"><img src="https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=800&q=85" alt="Digital thermometer"></div>
+      <div class="product-info">
+        <span class="product-tag">HEALTH DEVICES</span>
+        <h3>Digital Thermometer</h3>
+        <p>A convenient everyday temperature-checking essential.</p>
+        <div class="product-bottom"><span class="product-mark">✧</span><button class="enquire" onclick="demoEnquiry('Digital Thermometer')">ENQUIRE ↗</button></div>
+      </div>
+    </article>
+
+    <article class="product reveal" data-category="medicine" data-name="first aid essentials">
+      <div class="product-image"><img src="https://images.unsplash.com/photo-1603398938378-e54eab446dde?w=800&q=85" alt="First aid supplies"></div>
+      <div class="product-info">
+        <span class="product-tag">DAILY CARE</span>
+        <h3>First Aid Essentials</h3>
+        <p>Useful basic supplies for everyday first-aid needs.</p>
+        <div class="product-bottom"><span class="product-mark">✧</span><button class="enquire" onclick="demoEnquiry('First Aid Essentials')">ENQUIRE ↗</button></div>
+      </div>
+    </article>
+
+    <article class="product reveal" data-category="wellness" data-name="personal care">
+      <div class="product-image"><img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=800&q=85" alt="Personal care products"></div>
+      <div class="product-info">
+        <span class="product-tag">PERSONAL CARE</span>
+        <h3>Personal Care</h3>
+        <p>Everyday personal care essentials for your routine.</p>
+        <div class="product-bottom"><span class="product-mark">✧</span><button class="enquire" onclick="demoEnquiry('Personal Care')">ENQUIRE ↗</button></div>
+      </div>
+    </article>
+
+    <article class="product reveal" data-category="wellness" data-name="wellness essentials">
+      <div class="product-image"><img src="https://images.unsplash.com/photo-1550572017-edd951b55104?w=800&q=85" alt="Wellness essentials"></div>
+      <div class="product-info">
+        <span class="product-tag">WELLNESS</span>
+        <h3>Wellness Essentials</h3>
+        <p>A curated sample collection for everyday wellbeing.</p>
+        <div class="product-bottom"><span class="product-mark">✧</span><button class="enquire" onclick="demoEnquiry('Wellness Essentials')">ENQUIRE ↗</button></div>
+      </div>
+    </article>
+
+    <article class="product reveal" data-category="device" data-name="health monitoring">
+      <div class="product-image"><img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&q=85" alt="Healthcare monitoring"></div>
+      <div class="product-info">
+        <span class="product-tag">HEALTH DEVICES</span>
+        <h3>Health Monitoring</h3>
+        <p>Explore sample devices for personal health monitoring.</p>
+        <div class="product-bottom"><span class="product-mark">✧</span><button class="enquire" onclick="demoEnquiry('Health Monitoring')">ENQUIRE ↗</button></div>
+      </div>
+    </article>
+
+    <article class="product reveal" data-category="medicine" data-name="cotton care">
+      <div class="product-image"><img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=800&q=85" alt="Cotton and care products"></div>
+      <div class="product-info">
+        <span class="product-tag">DAILY CARE</span>
+        <h3>Cotton Care</h3>
+        <p>Soft cotton essentials for everyday care requirements.</p>
+        <div class="product-bottom"><span class="product-mark">✧</span><button class="enquire" onclick="demoEnquiry('Cotton Care')">ENQUIRE ↗</button></div>
+      </div>
+    </article>
+  </div>
+  <div class="no-results" id="noResults">No matching sample products found.</div>
+</section>
+
+<section id="about">
+  <div class="story">
+    <div class="story-image reveal">
+      <img src="https://images.unsplash.com/photo-1584982751601-97dcc096659c?w=1000&q=85" alt="Professional healthcare setting">
+    </div>
+    <div class="reveal">
+      <div class="kicker">THE MEDORA PHILOSOPHY</div>
+      <h2>A more thoughtful pharmacy experience.</h2>
+      <p>MEDORA is a fictional pharmacy brand concept created to demonstrate how a healthcare store can present its products through a clean, elegant and customer-friendly digital experience.</p>
+      <p>From everyday essentials to wellness categories, every detail is designed to feel clear, welcoming and easy to explore.</p>
+      <div class="story-points">
+        <div><strong>Simple</strong><small>Easy product discovery</small></div>
+        <div><strong>Thoughtful</strong><small>Clean, clear presentation</small></div>
+        <div><strong>Modern</strong><small>Responsive design</small></div>
+        <div><strong>Helpful</strong><small>Customer-focused layout</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="banner">
+  <div>
+    <h2>Everyday care, made easier.</h2>
+    <p>Explore the sample collection and discover a modern pharmacy experience.</p>
+  </div>
+  <a href="#products" class="btn">EXPLORE COLLECTION ↗</a>
+</div>
+
+<section class="prescription" id="prescription">
+  <div class="prescription-grid">
+    <div class="reveal">
+      <div class="kicker">A CONVENIENT DIGITAL FEATURE</div>
+      <h2>Prescription assistance.</h2>
+      <p>This sample section demonstrates how a pharmacy website could present a prescription-sharing feature. In a real store, prescription handling must use a secure, properly configured system and appropriate privacy safeguards.</p>
+    </div>
+    <div class="upload reveal">
+      <div class="upload-icon">▧</div>
+      <h3>Prescription preview</h3>
+      <p>Select a sample image or PDF to preview the interface. This demo does not upload, transmit or store your file.</p>
+      <label for="prescriptionFile">CHOOSE SAMPLE FILE</label>
+      <input type="file" id="prescriptionFile" accept="image/*,.pdf">
+      <span id="fileName">No file selected</span>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-box reveal">
+    <div class="kicker">A NEW STANDARD OF PRESENTATION</div>
+    <h2>Care looks better with clarity.</h2>
+    <p>MEDORA is a fictional portfolio demonstration. This page showcases a premium pharmacy website design; product enquiries, ordering and prescription submission are not connected to a real pharmacy.</p>
+    <a href="#home" class="btn">RETURN TO HOME ↑</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <a href="#home" class="logo">MEDORA<span>.</span><small>PHARMACY & WELLNESS</small></a>
+      <p>A premium pharmacy website concept designed to demonstrate a modern, elegant and customer-friendly online experience.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#categories">Categories</a>
+      <a href="#products">Collection</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 MEDORA · FICTIONAL PORTFOLIO SAMPLE<br>Website concept by Webora Technologies.</div>
+</footer>
+
+<script>
+let activeCategory = "all";
+
+function demoEnquiry(name){
+  alert(name + " is a sample product. Enquiry is not connected in this demo.");
+}
+
+function updateProducts(){
+  const query = document.getElementById("searchInput").value.toLowerCase().trim();
+  let visible = 0;
+
+  document.querySelectorAll(".product").forEach(card=>{
+    const matchesCategory = activeCategory === "all" || card.dataset.category === activeCategory;
+    const matchesSearch = card.dataset.name.includes(query);
+    const show = matchesCategory && matchesSearch;
+    card.style.display = show ? "" : "none";
+    if(show) visible++;
+  });
+
+  document.getElementById("noResults").style.display = visible ? "none" : "block";
+}
+
+document.getElementById("searchInput").addEventListener("input",updateProducts);
+
+document.querySelectorAll("[data-filter]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    activeCategory = button.dataset.filter;
+    document.querySelectorAll("[data-filter]").forEach(item=>item.classList.remove("active"));
+    document.querySelectorAll('[data-filter="'+activeCategory+'"]').forEach(item=>item.classList.add("active"));
+    updateProducts();
+    document.getElementById("products").scrollIntoView({behavior:"smooth"});
+  });
+});
+
+document.getElementById("prescriptionFile").addEventListener("change",function(){
+  document.getElementById("fileName").textContent =
+    this.files.length ? "Selected: " + this.files[0].name : "No file selected";
+});
+
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("show");
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(item=>observer.observe(item));
+</script>
+</body>
+</html>
